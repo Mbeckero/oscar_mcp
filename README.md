@@ -1,43 +1,39 @@
-# OSCAR MCP Server 🩺💨
+# OSCAR MCP Server
 
-Servidor MCP que conecta **Claude Desktop** con tus datos de CPAP almacenados en **OSCAR** (Open Source CPAP Analysis Reporter).
-
-Diseñado para Matías Becker — paciente con BMC G2S C20 en macOS.
+MCP server that connects **Claude Desktop** with your CPAP data stored in **OSCAR** (Open Source CPAP Analysis Reporter).
 
 ---
 
-## ¿Qué hace esto?
+## What it does
 
-Le da a Claude **7 herramientas** para consultar tu terapia CPAP:
+Gives Claude **7 tools** to query your CPAP therapy:
 
-| Herramienta | Qué hace |
+| Tool | Description |
 |---|---|
-| `get_oscar_status` | Verifica que OSCAR esté instalado y encuentra tu perfil |
-| `list_imported_machines` | Lista los equipos importados (debería aparecer tu BMC) |
-| `list_available_dates` | Te muestra qué noches tenés con datos |
-| `get_daily_summary` | Resumen de una noche específica |
-| `get_oscar_csv_data` | Lee datos de un CSV exportado desde OSCAR |
-| `analyze_therapy_trend` | Calcula promedios de AHI, horas, fuga, presión |
-| `get_bmc_g2s_config_reference` | Tu configuración óptima como referencia rápida |
+| `get_oscar_status` | Verifies OSCAR is installed and finds your profile |
+| `list_imported_machines` | Lists imported machines |
+| `list_available_dates` | Shows which nights have data |
+| `get_daily_summary` | Summary for a specific night |
+| `get_oscar_csv_data` | Reads data from a CSV exported from OSCAR |
+| `analyze_therapy_trend` | Calculates averages for AHI, hours, leak, pressure |
+| `get_bmc_g2s_config_reference` | Quick reference for optimal device configuration |
 
 ---
 
-## Instalación paso a paso
+## Installation
 
-### Paso 1: Verificar que Python esté instalado
+### Step 1: Verify Python is installed
 
-Abrí la **Terminal** en macOS y escribí:
+Open **Terminal** on macOS and run:
 
 ```bash
 python3 --version
 ```
 
-Si te muestra algo como `Python 3.11.x` o superior, ✅ listo.
-Si no, instalá desde https://www.python.org/downloads/ o con `brew install python`.
+If it shows `Python 3.11.x` or higher, you're good to go.
+If not, install from https://www.python.org/downloads/ or with `brew install python`.
 
-### Paso 2: Crear un entorno virtual
-
-Es como una "caja aislada" para no romper otros programas en tu Mac:
+### Step 2: Create a virtual environment
 
 ```bash
 cd ~/Documents
@@ -47,93 +43,93 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-Vas a ver que aparece `(venv)` al inicio de tu terminal — eso significa que está activo.
+You should see `(venv)` at the start of your terminal prompt.
 
-### Paso 3: Instalar las dependencias
+### Step 3: Install dependencies
 
 ```bash
 pip install mcp
 ```
 
-### Paso 4: Guardar el código del servidor
+### Step 4: Save the server code
 
-Copiá el archivo `server.py` a `~/Documents/oscar_mcp/server.py`.
+Copy `server.py` to `~/Documents/oscar_mcp/server.py`.
 
-### Paso 5: Probar que arranca
+### Step 5: Test the server
 
 ```bash
 python3 server.py
 ```
 
-Si no da error y se queda esperando, ✅ está funcionando. Apretá `Ctrl+C` para detenerlo.
+If it starts without errors and waits, it's working. Press `Ctrl+C` to stop.
 
-### Paso 6: Conectar con Claude Desktop
+### Step 6: Connect with Claude Desktop
 
-Abrí el archivo de configuración de Claude Desktop:
+Open the Claude Desktop config file:
 
 ```bash
 open ~/Library/Application\ Support/Claude/claude_desktop_config.json
 ```
 
-Si el archivo no existe, creálo. Pegá esto (ajustá la ruta a tu usuario real):
+If the file doesn't exist, create it. Paste the following (replace `YOUR_USERNAME` with your actual username):
 
 ```json
 {
   "mcpServers": {
     "oscar-cpap": {
-      "command": "/Users/TU_USUARIO/Documents/oscar_mcp/venv/bin/python",
+      "command": "/Users/YOUR_USERNAME/Documents/oscar_mcp/venv/bin/python",
       "args": [
-        "/Users/TU_USUARIO/Documents/oscar_mcp/server.py"
+        "/Users/YOUR_USERNAME/Documents/oscar_mcp/server.py"
       ]
     }
   }
 }
 ```
 
-⚠️ **Importante**: Reemplazá `TU_USUARIO` por tu nombre de usuario real. Para saberlo, en la terminal escribí `whoami`.
+To find your username, run `whoami` in the terminal.
 
-### Paso 7: Reiniciar Claude Desktop
+### Step 7: Restart Claude Desktop
 
-Cerrá completamente Claude (Cmd+Q) y volvé a abrirlo. Si todo está bien, vas a ver un ícono de herramientas (🔧) en la parte inferior del chat.
-
----
-
-## Cómo usarlo
-
-Ahora podés preguntarle a Claude cosas como:
-
-- *"¿OSCAR está conectado?"* → llama `get_oscar_status`
-- *"Mostrame las noches con datos del último mes"*
-- *"Analizá mi tendencia de los últimos 7 días"*
-- *"¿Cuál es mi configuración óptima del BMC?"*
-
-### Para análisis profundo
-
-OSCAR guarda los datos en un formato binario propio. Para análisis detallado, exportá desde OSCAR:
-
-1. Abrí OSCAR
-2. Menú: **File → Export → Daily Details (CSV)**
-3. Guardalo, por ejemplo, en `~/Downloads/oscar_export.csv`
-4. Decile a Claude: *"Analizá el CSV en ~/Downloads/oscar_export.csv"*
+Fully quit Claude (Cmd+Q) and reopen it. If everything is set up correctly, you'll see a tools icon at the bottom of the chat.
 
 ---
 
-## Solución de problemas
+## Usage
 
-**No aparece el ícono de herramientas en Claude:**
-- Verificá que la ruta en `claude_desktop_config.json` sea correcta
-- Mirá los logs en `~/Library/Logs/Claude/`
+You can now ask Claude things like:
 
-**Error "No encontré OSCAR":**
-- Abrí OSCAR al menos una vez para que cree la carpeta
-- Verificá que esté en `~/Library/Application Support/OSCAR/`
+- *"Is OSCAR connected?"* → calls `get_oscar_status`
+- *"Show me nights with data from the last month"*
+- *"Analyze my trend for the last 7 days"*
+- *"What is my optimal device configuration?"*
 
-**Error de Python al iniciar:**
-- Asegurate de tener activado el venv (`source venv/bin/activate`)
-- Reinstalá: `pip install --upgrade mcp`
+### For detailed analysis
+
+OSCAR stores data in its own binary format. For detailed analysis, export from OSCAR:
+
+1. Open OSCAR
+2. Menu: **File → Export → Daily Details (CSV)**
+3. Save it, for example, to `~/Downloads/oscar_export.csv`
+4. Ask Claude: *"Analyze the CSV at ~/Downloads/oscar_export.csv"*
 
 ---
 
-## Licencia
+## Troubleshooting
 
-GPLv3 — compatible con OSCAR.
+**No tools icon in Claude:**
+- Verify the path in `claude_desktop_config.json` is correct
+- Check logs at `~/Library/Logs/Claude/`
+
+**Error "OSCAR not found":**
+- Open OSCAR at least once so it creates its folder
+- Verify it exists at `~/Library/Application Support/OSCAR/`
+
+**Python error on startup:**
+- Make sure the venv is activated (`source venv/bin/activate`)
+- Reinstall: `pip install --upgrade mcp`
+
+---
+
+## License
+
+GPLv3 — compatible with OSCAR.
