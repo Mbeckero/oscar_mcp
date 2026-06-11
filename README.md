@@ -94,6 +94,27 @@ Fully quit Claude (Cmd+Q) and reopen it. If everything is set up correctly, you'
 
 ---
 
+## Connecting to Cursor
+
+Open or create `~/.cursor/mcp.json` and add:
+
+```json
+{
+  "mcpServers": {
+    "oscar-cpap": {
+      "command": "/Users/YOUR_USERNAME/Documents/oscar_mcp/venv/bin/python",
+      "args": [
+        "/Users/YOUR_USERNAME/Documents/oscar_mcp/server.py"
+      ]
+    }
+  }
+}
+```
+
+Replace `YOUR_USERNAME` with your actual username (`whoami` in the terminal). Restart Cursor — the tools will be available in the Agent panel.
+
+---
+
 ## Usage
 
 You can now ask Claude things like:
