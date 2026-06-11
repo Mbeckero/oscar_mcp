@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "oscar-cpap": {
+      "command": "/Users/TU_USUARIO/Documents/oscar_mcp/venv/bin/python",
+      "args": [
+        "/Users/TU_USUARIO/Documents/oscar_mcp/server.py"
+      ]
+    }
+  }
+}
